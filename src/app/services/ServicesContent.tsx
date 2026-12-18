@@ -6,6 +6,7 @@ import Button from "@/components/ui/Button";
 import Link from "next/link";
 import { siteConfig } from "@/lib/config";
 import { primaryServices } from "@/lib/services";
+import { clinicLeadSystemsPath } from "./clinic-lead-systems/constants";
 
 const iconMap: Record<string, React.ElementType> = {
   "ai-automation": Bot,
@@ -98,6 +99,9 @@ export default function ServicesContent() {
               );
             })}
           </div>
+          <Link href={clinicLeadSystemsPath} className="mt-8 inline-flex items-center gap-2 font-semibold text-text-primary underline underline-offset-4">
+            Clinic website design &amp; booking in Hyderabad <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+          </Link>
         </div>
       </section>
 

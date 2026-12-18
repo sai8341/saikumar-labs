@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Clock, Tag, CheckCircle2, TrendingUp, ArrowRight, MessageCircle } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { siteConfig } from "@/lib/config";
+import { clinicLeadSystemsPath } from "@/app/services/clinic-lead-systems/constants";
 
 export default function ArticleContent() {
   return (
@@ -165,6 +166,9 @@ export default function ArticleContent() {
             Book Your Free Systems Audit
             <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
+          <Link href={clinicLeadSystemsPath} className="mt-4 block text-sm font-semibold text-text-primary underline underline-offset-4">
+            Explore clinic website design and WhatsApp booking
+          </Link>
         </div>
       </div>
     </article>

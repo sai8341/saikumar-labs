@@ -2,7 +2,7 @@ import { ServiceDetail } from "./types";
 
 export const aiAutomationService: ServiceDetail = {
   slug: "ai-automation",
-  legacySlugs: ["business-automation", "clinic-lead-systems"],
+  legacySlugs: ["business-automation"],
   title: "AI Automation & Intelligent Agents",
   subtitle: "Autonomous Operations & WhatsApp Systems",
   badge: "Flagship Service",

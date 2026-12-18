@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
 import { getPrimaryServiceSlugs } from "@/lib/services";
+import { clinicLeadSystemsPath } from "./services/clinic-lead-systems/constants";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
@@ -38,6 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     ...serviceRoutes,
+    { url: `${baseUrl}${clinicLeadSystemsPath}` },
     {
       url: `${baseUrl}/work`,
       lastModified: new Date(),
