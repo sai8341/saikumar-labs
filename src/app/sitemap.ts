@@ -1,10 +1,10 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
-import { getAllServiceSlugs } from "@/lib/services";
+import { getPrimaryServiceSlugs } from "@/lib/services";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = siteConfig.url;
-  const serviceSlugs = getAllServiceSlugs();
+  const serviceSlugs = getPrimaryServiceSlugs();
 
   const serviceRoutes = serviceSlugs.map((slug) => ({
     url: `${baseUrl}/services/${slug}`,

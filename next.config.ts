@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { primaryServices } from "./src/lib/services";
 
 const nextConfig: NextConfig = {
   // Vercel-optimized settings
@@ -8,6 +9,17 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+
+  async redirects() {
+    return primaryServices.flatMap(({ slug, legacySlugs = [] }) =>
+      legacySlugs.map((legacySlug) => ({
+        source: `/services/${legacySlug}`,
+        destination: `/services/${slug}`,
+        permanent: true,
+      })),
+    );
+  },
+
 
   // Headers for security and performance
   async headers() {

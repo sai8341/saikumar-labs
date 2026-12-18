@@ -35,6 +35,6 @@ export function getServiceBySlug(slug: string): ServiceDetail | undefined {
   return servicesMap.get(slug);
 }
 
-export function getAllServiceSlugs(): string[] {
-  return Array.from(servicesMap.keys());
+export function getPrimaryServiceSlugs(): string[] {
+  return primaryServices.map(({ slug }) => slug);
 }
