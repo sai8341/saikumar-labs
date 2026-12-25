@@ -96,8 +96,11 @@ h3 {
   font-size: clamp(1.125rem, 3vw, 1.5rem);
 }
 
-p {
-  color: var(--text-secondary);
+/* In the base layer so text color utilities can override it. */
+@layer base {
+  p {
+    color: var(--text-secondary);
+  }
 }
 
 /* ============================================

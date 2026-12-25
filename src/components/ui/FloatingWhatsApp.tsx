@@ -1,15 +1,28 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/config";
 import { analytics } from "@/lib/analytics";
 
 export default function FloatingWhatsApp() {
+  // On phones the first screen has its own WhatsApp button, so this one appears after scrolling.
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setHasScrolled(window.scrollY > 500);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const whatsappUrl = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(
     siteConfig.whatsappMessage
   )}`;
 
   return (
-    <aside aria-label="WhatsApp quick chat" className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50">
+    <aside aria-label="WhatsApp quick chat" className={`fixed bottom-5 right-5 z-50 transition-opacity sm:visible sm:bottom-6 sm:right-6 sm:opacity-100 ${
+        hasScrolled ? "visible opacity-100" : "invisible opacity-0"
+      }`}>
       <a
         href={whatsappUrl}
         target="_blank"

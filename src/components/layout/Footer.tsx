@@ -10,9 +10,9 @@ export default function Footer() {
     <footer className="bg-bg-card text-text-secondary border-t border-bg-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="py-12 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 lg:py-16 lg:gap-12">
           {/* Brand */}
-          <div className="lg:col-span-1">
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-3 mb-5">
               <Image
                 src="/logo.jpg"
@@ -26,7 +26,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-text-secondary leading-relaxed mb-6">
-              Engineering intelligent AI automations, high-speed websites, and custom software for service businesses.
+              Websites, software and AI automation for businesses. Based in Hyderabad.
             </p>
           </div>
 
@@ -35,12 +35,12 @@ export default function Footer() {
             <h4 className="font-heading font-semibold text-foreground mb-5 text-sm uppercase tracking-wider">
               Quick Links
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               {siteConfig.navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-text-secondary hover:text-foreground transition-colors duration-200 flex items-center gap-1"
+                    className="text-sm text-text-secondary hover:text-foreground transition-colors duration-200 flex min-h-11 items-center lg:min-h-9"
                   >
                     {link.label}
                   </Link>
@@ -54,7 +54,7 @@ export default function Footer() {
             <h4 className="font-heading font-semibold text-foreground mb-5 text-sm uppercase tracking-wider">
               Core Systems
             </h4>
-            <ul className="space-y-3">
+            <ul className="space-y-1">
               {[
                 { label: "AI Automation & Agents", href: "/services/ai-automation" },
                 { label: "High-Speed Websites", href: "/services/websites" },
@@ -64,7 +64,7 @@ export default function Footer() {
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="text-sm text-text-secondary hover:text-foreground transition-colors duration-200"
+                    className="flex min-h-11 items-center text-sm text-text-secondary hover:text-foreground transition-colors duration-200 lg:min-h-9"
                   >
                     {service.label}
                   </Link>
@@ -74,15 +74,15 @@ export default function Footer() {
           </div>
 
           {/* Contact */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h4 className="font-heading font-semibold text-foreground mb-5 text-sm uppercase tracking-wider">
               Get In Touch
             </h4>
-            <ul className="space-y-4">
+            <ul className="space-y-1">
               <li>
                 <a
                   href={`tel:${siteConfig.phone}`}
-                  className="flex items-center gap-2.5 text-sm text-text-secondary hover:text-foreground transition-colors"
+                  className="flex min-h-11 items-center gap-2.5 text-sm text-text-secondary hover:text-foreground transition-colors lg:min-h-9"
                 >
                   <Phone className="w-4 h-4" />
                   {siteConfig.phone}
@@ -91,7 +91,7 @@ export default function Footer() {
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="flex items-center gap-2.5 text-sm text-text-secondary hover:text-foreground transition-colors"
+                  className="flex min-h-11 items-center gap-2.5 text-sm text-text-secondary hover:text-foreground transition-colors lg:min-h-9"
                 >
                   <Mail className="w-4 h-4" />
                   {siteConfig.email}
@@ -134,7 +134,7 @@ export default function Footer() {
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-text-muted hover:text-foreground capitalize transition-colors"
+                className="inline-flex min-h-11 items-center text-sm text-text-secondary hover:text-foreground capitalize transition-colors"
               >
                 {platform}
               </a>

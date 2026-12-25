@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Scissors, Stethoscope, Users } from "lucide-react";
 import Link from "next/link";
-import Button from "@/components/ui/Button";
 import { analytics } from "@/lib/analytics";
 import { clinicLeadSystemsPath } from "@/app/services/clinic-lead-systems/constants";
 
@@ -137,8 +136,8 @@ export default function WorkCaseStudies() {
                 </Link>
               )}
 
-              {/* Technologies and CTA */}
-              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-border flex flex-col sm:flex-row justify-between items-start sm:items-center gap-5">
+              {/* Technologies */}
+              <div className="mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-border">
                 <div className="flex flex-wrap gap-2">
                   {study.technologies.map((tech) => (
                     <span
@@ -149,21 +148,6 @@ export default function WorkCaseStudies() {
                     </span>
                   ))}
                 </div>
-
-                <Button
-                  href={study.industry === "Healthcare Clinic" ? "https://clinic-portfolio-demo.vercel.app" : study.industry === "Coaching" ? "https://coach-portfolio-demo.vercel.app" : "#"}
-                  variant="outline"
-                  size="sm"
-                  external
-                  className="text-xs shrink-0 w-full sm:w-auto"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    analytics.portfolioClick(`${study.title}_explore`);
-                  }}
-                >
-                  Explore Solution
-                  <ArrowRight className="w-3 h-3 ml-1" />
-                </Button>
               </div>
             </div>
           </motion.article>

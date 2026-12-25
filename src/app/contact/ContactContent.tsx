@@ -35,75 +35,31 @@ export default function ContactContent() {
   return (
     <>
       {/* Hero */}
-      <section className="py-16 md:py-20 bg-gradient-to-b from-cream-100 to-cream-50">
+      <section className="pt-10 pb-2 md:pt-20 md:pb-4 bg-gradient-to-b from-cream-100 to-cream-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <span className="inline-block px-4 py-1.5 mb-6 text-sm font-medium text-gold-700 bg-cream-200 rounded-full border border-gold-400/30">
+              <span className="inline-block px-4 py-1.5 mb-4 text-sm font-medium text-gold-700 bg-cream-200 rounded-full border border-gold-400/30">
                 Contact Us
               </span>
               <h1>
                 Let&apos;s Fix Your{" "}
                 <span className="text-gold-500">Lead Flow</span>
               </h1>
-              <p className="mt-6 text-xl text-charcoal-600 leading-relaxed">
-                Tell us about your business and your goals. We&apos;ll understand your requirements, answer your questions, and if we&apos;re a good fit, we&apos;ll recommend the best next steps for your business.
+              <p className="mt-4 text-base text-charcoal-600 leading-relaxed sm:text-lg">
+                Send us your enquiry and Sai will reply on WhatsApp.
               </p>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Primary Discovery Call Section */}
-      <section className="pb-16 bg-cream-50 border-b border-border/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="bg-white rounded-2xl p-8 border border-border shadow-sm relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gold-400/5 rounded-full blur-[80px]" />
-            <div className="relative z-10">
-              <h2 className="text-2xl font-bold text-charcoal-900 mb-3">Want to Discuss Your Business Directly?</h2>
-              <p className="text-gray-custom-500 mb-8 max-w-lg mx-auto">
-                Book a free 30-minute Discovery Call if you&apos;d rather discuss your business before filling out the form.
-              </p>
-              
-              <Button
-                href="https://cal.com/saikumarlabs/discovery-call?theme=light"
-                external
-                variant="primary"
-                size="lg"
-                trackLabel="contact_discovery_call"
-              >
-                Book a Discovery Call
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-              
-              {/* Trust Indicators */}
-              <div className="flex justify-center gap-6 mt-8 flex-wrap">
-                <div className="flex items-center gap-2 text-charcoal-600 text-sm font-medium">
-                  <Clock className="w-4 h-4 text-gold-500" /> 30 Minute Call
-                </div>
-                <div className="flex items-center gap-2 text-charcoal-600 text-sm font-medium">
-                  <Video className="w-4 h-4 text-gold-500" /> Google Meet
-                </div>
-                <div className="flex items-center gap-2 text-charcoal-600 text-sm font-medium">
-                  <CheckCircle2 className="w-4 h-4 text-gold-500" /> No Obligation
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
       {/* Contact Content */}
-      <section className="py-16 md:py-20 bg-cream-50">
+      <section className="py-8 md:py-16 bg-cream-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Left Side - Contact Info */}
@@ -202,10 +158,54 @@ export default function ContactContent() {
             </motion.div>
 
             {/* Right Side - Form */}
-            <div className="lg:col-span-3">
+            <div className="order-first lg:order-none lg:col-span-3">
               <ContactForm />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Primary Discovery Call Section */}
+      <section className="py-14 bg-cream-50 border-t border-border/50">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={false}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="bg-white rounded-2xl p-8 border border-border shadow-sm relative overflow-hidden"
+          >
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gold-400/5 rounded-full blur-[80px]" />
+            <div className="relative z-10">
+              <h2 className="text-2xl font-bold text-charcoal-900 mb-3">Want to Discuss Your Business Directly?</h2>
+              <p className="text-gray-custom-500 mb-8 max-w-lg mx-auto">
+                Book a free 30-minute Discovery Call if you&apos;d rather discuss your business before filling out the form.
+              </p>
+              
+              <Button
+                href="https://cal.com/saikumarlabs/discovery-call?theme=light"
+                external
+                variant="primary"
+                size="lg"
+                trackLabel="contact_discovery_call"
+              >
+                Book a Discovery Call
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Button>
+              
+              {/* Trust Indicators */}
+              <div className="flex justify-center gap-6 mt-8 flex-wrap">
+                <div className="flex items-center gap-2 text-charcoal-600 text-sm font-medium">
+                  <Clock className="w-4 h-4 text-gold-500" /> 30 Minute Call
+                </div>
+                <div className="flex items-center gap-2 text-charcoal-600 text-sm font-medium">
+                  <Video className="w-4 h-4 text-gold-500" /> Google Meet
+                </div>
+                <div className="flex items-center gap-2 text-charcoal-600 text-sm font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-gold-500" /> No Obligation
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

@@ -43,7 +43,7 @@ export default function BlogContent() {
       <section className="pt-24 pb-16 md:pt-32 md:pb-20 bg-background border-b border-bg-border text-center">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
